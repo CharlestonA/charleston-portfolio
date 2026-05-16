@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Charleston Ambrose — AdTech &amp; Analytics Leader</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #05080f;
+    --surface: #0c1220;
+    --surface2: #111926;
+    --teal: #00d9b8;
+    --teal-dim: rgba(0,217,184,0.12);
+    --gold: #f0a500;
+    --gold-dim: rgba(240,165,0,0.12);
+    --text: #ddeaf5;
+    --muted: #5b7a94;
+    --border: rgba(255,255,255,0.07);
+    --font-display: 'Syne', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+    --font-body: 'Outfit', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ───────────────────────────────────── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.022;
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  /* ── GRID BACKGROUND ─────────────────────────────────── */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,217,184,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,217,184,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── NAV ─────────────────────────────────────────────── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.1rem 3rem;
+    border-bottom: 1px solid var(--border);
+    background: rgba(5,8,15,0.82);
+    backdrop-filter: blur(14px);
+  }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: 0.02em;
+    color: var(--teal);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--teal); }
+
+  /* ── HERO ────────────────────────────────────────────── */
+  #hero {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 3rem 4rem;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--teal);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--teal);
+  }
+
+  h1.hero-name {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(3.2rem, 7vw, 7rem);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: #fff;
+    margin-bottom: 0.4rem;
+  }
+
+  h1.hero-name span {
+    color: var(--teal);
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1rem, 2vw, 1.4rem);
+    color: var(--muted);
+    margin-bottom: 2.5rem;
+    letter-spacing: 0.01em;
+  }
+
+  .hero-bio {
+    max-width: 620px;
+    color: rgba(221,234,245,0.75);
+    font-size: 1.05rem;
+    line-height: 1.75;
+    margin-bottom: 3rem;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.8rem;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 3px;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+
+  .btn-primary {
+    background: var(--teal);
+    color: #05080f;
+    font-weight: 500;
+    border: 1px solid var(--teal);
+  }
+
+  .btn-primary:hover {
+    background: transparent;
+    color: var(--teal);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--teal);
+    color: var(--teal);
+  }
+
+  /* ── STATS STRIP ─────────────────────────────────────── */
+  .stats-strip {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    margin-bottom: 6rem;
+  }
+
+  .stat-cell {
+    padding: 2.2rem 2rem;
+    border-right: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .stat-cell:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 3.2rem;
+    color: var(--teal);
+    line-height: 1;
+    display: block;
+    letter-spacing: -0.02em;
+  }
+
+  .stat-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    margin-top: 0.5rem;
+    display: block;
+  }
+
+  /* ── SECTION COMMONS ─────────────────────────────────── */
+  section {
+    position: relative;
+    z-index: 1;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 5rem 3rem;
+  }
+
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--teal);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    color: #fff;
+    letter-spacing: -0.01em;
+    margin-bottom: 3rem;
+    line-height: 1.1;
+  }
+
+  /* ── MARQUEE ─────────────────────────────────────────── */
+  .marquee-wrap {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+    padding: 1rem 0;
+    background: var(--surface);
+    margin-bottom: 6rem;
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 3rem;
+    animation: marquee 28s linear infinite;
+    width: max-content;
+  }
+
+  .marquee-item {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .marquee-dot {
+    width: 4px;
+    height: 4px;
+    background: var(--teal);
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ── PRODUCTS GRID ───────────────────────────────────── */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1.5px;
+    background: var(--border);
+    border: 1.5px solid var(--border);
+  }
+
+  .product-card {
+    background: var(--surface);
+    padding: 2.2rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+
+  .product-card:hover {
+    background: var(--surface2);
+  }
+
+  .product-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--teal);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+  }
+
+  .product-card:hover::before {
+    transform: scaleX(1);
+  }
+
+  .product-tag {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--teal);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    background: var(--teal-dim);
+    padding: 0.25rem 0.7rem;
+    border-radius: 2px;
+    display: inline-block;
+    margin-bottom: 1rem;
+  }
+
+  .product-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: #fff;
+    margin-bottom: 0.8rem;
+    line-height: 1.2;
+  }
+
+  .product-desc {
+    color: rgba(221,234,245,0.65);
+    font-size: 0.92rem;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  .product-metric {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+  }
+
+  .product-metric-num {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 2rem;
+    color: var(--gold);
+  }
+
+  .product-metric-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  /* ── EXPERIENCE ──────────────────────────────────────── */
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--teal), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    padding: 0 0 3.5rem 2.5rem;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -4.5px;
+    top: 0.55rem;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--teal);
+    box-shadow: 0 0 0 3px rgba(0,217,184,0.15);
+  }
+
+  .timeline-period {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--teal);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+
+  .timeline-role {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #fff;
+    margin-bottom: 0.2rem;
+  }
+
+  .timeline-company {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    margin-bottom: 1rem;
+  }
+
+  .timeline-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .timeline-bullets li {
+    font-size: 0.92rem;
+    color: rgba(221,234,245,0.7);
+    padding-left: 1.2rem;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .timeline-bullets li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--teal);
+    font-size: 0.75rem;
+    top: 0.12rem;
+  }
+
+  /* ── TWO-COL ─────────────────────────────────────────── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+
+  /* ── SKILLS ──────────────────────────────────────────── */
+  .skill-group-title {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    margin-bottom: 1.2rem;
+    margin-top: 2rem;
+  }
+
+  .skill-group-title:first-child { margin-top: 0; }
+
+  .skill-bar-wrap {
+    margin-bottom: 0.9rem;
+  }
+
+  .skill-bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--text);
+    margin-bottom: 0.35rem;
+  }
+
+  .skill-bar-label span:last-child {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+
+  .skill-bar-track {
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .skill-bar-fill {
+    height: 100%;
+    background: linear-gradient(to right, var(--teal), var(--gold));
+    border-radius: 2px;
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* ── TAGS ────────────────────────────────────────────── */
+  .tag-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+  }
+
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 0.3rem 0.8rem;
+    border-radius: 2px;
+    letter-spacing: 0.05em;
+    transition: all 0.2s;
+  }
+
+  .tag:hover {
+    border-color: var(--teal);
+    color: var(--teal);
+    background: var(--teal-dim);
+  }
+
+  /* ── EDUCATION ───────────────────────────────────────── */
+  .edu-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .edu-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.2rem;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .edu-item:last-child { border-bottom: none; }
+
+  .edu-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--teal);
+    flex-shrink: 0;
+    margin-top: 0.5rem;
+  }
+
+  .edu-name {
+    font-weight: 500;
+    color: var(--text);
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+
+  .edu-inst {
+    font-family: var(--font-mono);
+    font-size: 0.73rem;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    margin-top: 0.2rem;
+  }
+
+  /* ── ACHIEVEMENTS ────────────────────────────────────── */
+  .achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-bottom: 4rem;
+  }
+
+  .ach-card {
+    background: var(--surface);
+    padding: 2rem;
+    text-align: center;
+    transition: background 0.25s;
+  }
+
+  .ach-card:hover { background: var(--surface2); }
+
+  .ach-icon {
+    font-size: 1.8rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .ach-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1rem;
+    color: #fff;
+    margin-bottom: 0.4rem;
+    line-height: 1.3;
+  }
+
+  .ach-detail {
+    font-family: var(--font-mono);
+    font-size: 0.73rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── CONTACT ─────────────────────────────────────────── */
+  #contact {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    max-width: 100%;
+    padding: 5rem 3rem;
+  }
+
+  .contact-inner {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .contact-cta-text {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.8rem, 3vw, 3rem);
+    color: #fff;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    max-width: 480px;
+  }
+
+  .contact-cta-text span { color: var(--teal); }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .contact-link:hover { color: var(--teal); }
+
+  .contact-link-icon {
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    color: var(--teal);
+    flex-shrink: 0;
+    transition: border-color 0.2s;
+  }
+
+  .contact-link:hover .contact-link-icon {
+    border-color: var(--teal);
+    background: var(--teal-dim);
+  }
+
+  /* ── FOOTER ──────────────────────────────────────────── */
+  footer {
+    text-align: center;
+    padding: 1.8rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    border-top: 1px solid var(--border);
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── ANIMATIONS ──────────────────────────────────────── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ──────────────────────────────────────── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    #hero { padding: 7rem 1.5rem 3rem; }
+    .stats-strip { grid-template-columns: repeat(2, 1fr); }
+    section { padding: 3.5rem 1.5rem; }
+    .two-col { grid-template-columns: 1fr; gap: 2rem; }
+    .products-grid { grid-template-columns: 1fr; }
+    .achievements-grid { grid-template-columns: 1fr; }
+    .contact-inner { flex-direction: column; }
+    #contact { padding: 3.5rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">CA</a>
+  <ul class="nav-links">
+    <li><a href="#products">Products</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div id="hero">
+  <p class="hero-eyebrow">AdTech &amp; Analytics Leader</p>
+  <h1 class="hero-name">Charleston<br><span>Ambrose</span></h1>
+  <p class="hero-title">14+ Years · $100M+ Media Product Portfolio · Bangalore, India</p>
+  <p class="hero-bio">
+    Strategic leader at the intersection of data science and media innovation. Building measurement, targeting, and optimization products that transform how global CPG and retail brands connect with audiences — and proving the ROI of every impression.
+  </p>
+  <div class="hero-cta">
+    <a class="btn btn-primary" href="#products">View My Products</a>
+    <a class="btn btn-ghost" href="#contact">Get in Touch</a>
+  </div>
+</div>
+
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div class="stat-cell">
+    <span class="stat-num counter" data-target="14">0</span><span class="stat-num" style="color:#fff">+</span>
+    <span class="stat-label">Years of Experience</span>
+  </div>
+  <div class="stat-cell">
+    <span class="stat-num">$100M<span style="font-size:2rem;color:#fff">+</span></span>
+    <span class="stat-label">Portfolio Managed</span>
+  </div>
+  <div class="stat-cell">
+    <span class="stat-num counter" data-target="25">0</span><span class="stat-num" style="color:#fff">+</span>
+    <span class="stat-label">Enterprise Accounts</span>
+  </div>
+  <div class="stat-cell">
+    <span class="stat-num">Top 3</span>
+    <span class="stat-label">Global People Manager 2024</span>
+  </div>
+</div>
+
+<!-- TECH MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marquee">
+    <span class="marquee-item"><span class="marquee-dot"></span>Python</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>PySpark</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>R</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Julia</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>SQL</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Hive</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Machine Learning</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Programmatic Advertising</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Marketing Mix Modeling</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Attribution Modeling</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Audience Targeting</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Retail Media</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>CRM Analytics</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>LiveRamp</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Agile / Scrum</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Python</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>PySpark</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>R</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Julia</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>SQL</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Hive</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Machine Learning</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Programmatic Advertising</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Marketing Mix Modeling</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Attribution Modeling</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Audience Targeting</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Retail Media</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>CRM Analytics</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>LiveRamp</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Agile / Scrum</span>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <p class="section-label fade-up">Products Built</p>
+  <h2 class="section-title fade-up">Turning Data into<br>Measurable Outcomes</h2>
+  <div class="products-grid">
+
+    <div class="product-card fade-up">
+      <span class="product-tag">ML · Targeting</span>
+      <h3 class="product-name">Personalized Targeting Engine</h3>
+      <p class="product-desc">Collaborative filtering + content-based ML models built to drive hyper-personalized coupon and offer targeting, integrated with CRM and retail data assets.</p>
+      <div class="product-metric">
+        <span class="product-metric-num">+18%</span>
+        <span class="product-metric-label">Coupon Redemption Rate</span>
+      </div>
+    </div>
+
+    <div class="product-card fade-up">
+      <span class="product-tag">Measurement · Analytics</span>
+      <h3 class="product-name">Sales Tactic Optimization (STO) Platform</h3>
+      <p class="product-desc">End-to-end analytics platform linking campaign spend directly to offline sales impact. Adopted by 10+ global clients, replacing fragmented reporting with a unified intelligence layer.</p>
+      <div class="product-metric">
+        <span class="product-metric-num">70%</span>
+        <span class="product-metric-label">Reduction in Reporting Lag</span>
+      </div>
+    </div>
+
+    <div class="product-card fade-up">
+      <span class="product-tag">Cross-Channel · Audience</span>
+      <h3 class="product-name">Cross-Channel Audience Solutions</h3>
+      <p class="product-desc">Audience targeting infrastructure spanning programmatic, retail media, and walled gardens — designed for leading advertisers and CPG brands to maximize cross-channel ROAS.</p>
+      <div class="product-metric">
+        <span class="product-metric-num">+15%</span>
+        <span class="product-metric-label">ROAS Improvement</span>
+      </div>
+    </div>
+
+    <div class="product-card fade-up">
+      <span class="product-tag">Product · Enterprise</span>
+      <h3 class="product-name">Verified Purchase Optimization (VPO)</h3>
+      <p class="product-desc">Enterprise product standardizing verified purchase data for audience targeting precision across Circana/IRI's client portfolio. Scaled methodology across the enterprise, driving $5M revenue retention.</p>
+      <div class="product-metric">
+        <span class="product-metric-num">+20%</span>
+        <span class="product-metric-label">Targeting Precision</span>
+      </div>
+    </div>
+
+    <div class="product-card fade-up">
+      <span class="product-tag">Measurement · TV</span>
+      <h3 class="product-name">Campaign Measurement Methodology Suite</h3>
+      <p class="product-desc">Advanced methodologies for linear TV, OTT, connected TV, and addressable advertising measurement — enabling accurate cross-screen attribution for global media campaigns.</p>
+      <div class="product-metric">
+        <span class="product-metric-num">+35%</span>
+        <span class="product-metric-label">Measurement Accuracy</span>
+      </div>
+    </div>
+
+    <div class="product-card fade-up">
+      <span class="product-tag">Data · Cookieless</span>
+      <h3 class="product-name">Cookieless Identity &amp; Data Integration</h3>
+      <p class="product-desc">Integrated third-party datasets (LiveRamp, Experian) with proprietary assets to build a durable identity spine — preparing enterprise clients for a post-cookie advertising environment.</p>
+      <div class="product-metric">
+        <span class="product-metric-num">25+</span>
+        <span class="product-metric-label">Enterprise Accounts Scaled</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label fade-up">Career Timeline</p>
+  <h2 class="section-title fade-up">14 Years of Building<br>at the Frontier</h2>
+  <div class="timeline">
+
+    <div class="timeline-item fade-up">
+      <p class="timeline-period">2023 — Present</p>
+      <p class="timeline-role">Senior Manager, Ad Media Product Development</p>
+      <p class="timeline-company">GENPACT · Bangalore, India</p>
+      <ul class="timeline-bullets">
+        <li>Lead a global team of 12 data scientists and engineers on a $100M+ AdTech business line.</li>
+        <li>Designed cross-channel audience solutions delivering 10–15% ROAS improvement for leading advertisers.</li>
+        <li>Partnered with global agencies, platforms, and CPG clients to scale adoption across 25+ enterprise accounts.</li>
+        <li>Advanced campaign measurement methodologies, increasing accuracy by 35%.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item fade-up">
+      <p class="timeline-period">2021 — 2022</p>
+      <p class="timeline-role">Analytics Consultant, Product Development</p>
+      <p class="timeline-company">GENPACT · Chicago, USA</p>
+      <ul class="timeline-bullets">
+        <li>Analytics lead with Circana (IRI), enabling $5M revenue retention through advanced analytics delivery.</li>
+        <li>Launched Verified Purchase Optimization product — 20% improvement in targeting precision.</li>
+        <li>Built CRM and campaign optimization frameworks for Nestlé and Clorox.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item fade-up">
+      <p class="timeline-period">2016 — 2020</p>
+      <p class="timeline-role">Manager / Assistant Manager, Product Development</p>
+      <p class="timeline-company">GENPACT · India</p>
+      <ul class="timeline-bullets">
+        <li>Designed 7+ digital media measurement products across TV, retail media, CRM, programmatic, and social.</li>
+        <li>Built STO platform adopted by 10+ global clients, reducing reporting lag by 70%.</li>
+        <li>Created ML-powered personalized targeting engine — 18% lift in coupon redemption.</li>
+        <li>Scrum Master for distributed teams across India, US, and Greece — 25% sprint velocity improvement.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item fade-up">
+      <p class="timeline-period">2011 — 2015</p>
+      <p class="timeline-role">Business Analyst → Senior Associate</p>
+      <p class="timeline-company">GENPACT India Pvt. Ltd.</p>
+      <ul class="timeline-bullets">
+        <li>Category-to-SKU performance analytics for L'Oréal, Heineken, Nestlé, Kellogg's, and Nivea.</li>
+        <li>Produced 100+ syndicated insights reports annually in French, shaping strategy across markets.</li>
+        <li>Pricing, promotion, and shelf analytics with 100% on-time client delivery.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS + EDU TWO-COL -->
+<section id="skills">
+  <div class="two-col">
+
+    <!-- LEFT: SKILLS -->
+    <div>
+      <p class="section-label fade-up">Expertise</p>
+      <h2 class="section-title fade-up" style="margin-bottom:2rem">What I<br>Do Best</h2>
+
+      <p class="skill-group-title">Technical Stack</p>
+      <div class="skill-bar-wrap fade-up">
+        <div class="skill-bar-label"><span>Python / PySpark / SQL</span><span>Expert</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="0.95"></div></div>
+      </div>
+      <div class="skill-bar-wrap fade-up">
+        <div class="skill-bar-label"><span>Machine Learning</span><span>Advanced</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="0.88"></div></div>
+      </div>
+      <div class="skill-bar-wrap fade-up">
+        <div class="skill-bar-label"><span>Statistical Modeling &amp; Attribution</span><span>Expert</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="0.95"></div></div>
+      </div>
+      <div class="skill-bar-wrap fade-up">
+        <div class="skill-bar-label"><span>R / Julia</span><span>Proficient</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="0.78"></div></div>
+      </div>
+
+      <p class="skill-group-title">Domain Knowledge</p>
+      <div class="skill-bar-wrap fade-up">
+        <div class="skill-bar-label"><span>Media Measurement &amp; AdTech</span><span>Expert</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="0.98"></div></div>
+      </div>
+      <div class="skill-bar-wrap fade-up">
+        <div class="skill-bar-label"><span>Audience Targeting &amp; Segmentation</span><span>Expert</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="0.95"></div></div>
+      </div>
+      <div class="skill-bar-wrap fade-up">
+        <div class="skill-bar-label"><span>Programmatic &amp; Retail Media</span><span>Advanced</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="0.90"></div></div>
+      </div>
+
+      <p class="skill-group-title">Languages</p>
+      <div class="tag-cloud">
+        <span class="tag">English — IELTS 8.0</span>
+        <span class="tag">French — DELF C1</span>
+      </div>
+    </div>
+
+    <!-- RIGHT: EDUCATION -->
+    <div>
+      <p class="section-label fade-up">Education &amp; Certifications</p>
+      <h2 class="section-title fade-up" style="margin-bottom:2rem">Always<br>Learning</h2>
+      <div class="edu-list">
+        <div class="edu-item fade-up">
+          <div class="edu-dot"></div>
+          <div>
+            <p class="edu-name">MBA</p>
+            <p class="edu-inst">Great Lakes Institute of Management</p>
+          </div>
+        </div>
+        <div class="edu-item fade-up">
+          <div class="edu-dot"></div>
+          <div>
+            <p class="edu-name">Marketing Optimization &amp; Insights Certification</p>
+            <p class="edu-inst">Advertising Research Foundation &amp; NYU</p>
+          </div>
+        </div>
+        <div class="edu-item fade-up">
+          <div class="edu-dot"></div>
+          <div>
+            <p class="edu-name">Google Ads Measurement Certification</p>
+            <p class="edu-inst">Google</p>
+          </div>
+        </div>
+        <div class="edu-item fade-up">
+          <div class="edu-dot"></div>
+          <div>
+            <p class="edu-name">Data Science Practitioner</p>
+            <p class="edu-inst">UNext Learning</p>
+          </div>
+        </div>
+        <div class="edu-item fade-up">
+          <div class="edu-dot"></div>
+          <div>
+            <p class="edu-name">Machine Learning &amp; Data Science</p>
+            <p class="edu-inst">Mindmap Consulting</p>
+          </div>
+        </div>
+        <div class="edu-item fade-up">
+          <div class="edu-dot"></div>
+          <div>
+            <p class="edu-name">Data Science with SAS</p>
+            <p class="edu-inst">Jigsaw Academy</p>
+          </div>
+        </div>
+        <div class="edu-item fade-up">
+          <div class="edu-dot"></div>
+          <div>
+            <p class="edu-name">French Language — DELF C1</p>
+            <p class="edu-inst">Alliance Française, Bangalore</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section>
+  <p class="section-label fade-up">Recognition</p>
+  <h2 class="section-title fade-up">Awards &amp; Honors</h2>
+  <div class="achievements-grid">
+    <div class="ach-card fade-up">
+      <div class="ach-icon">🏆</div>
+      <p class="ach-title">Top 3 Global People Manager</p>
+      <p class="ach-detail">Out of 40,000 leaders · 2024</p>
+    </div>
+    <div class="ach-card fade-up">
+      <div class="ach-icon">🥇</div>
+      <p class="ach-title">Gold / Silver / Bronze Awards</p>
+      <p class="ach-detail">Analytics Innovation &amp; Client Delivery Excellence</p>
+    </div>
+    <div class="ach-card fade-up">
+      <div class="ach-icon">🌐</div>
+      <p class="ach-title">L1B US Visa Holder</p>
+      <p class="ach-detail">Specialized Knowledge · Global Mobility</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="max-width:100%">
+  <div class="contact-inner">
+    <p class="contact-cta-text">Let's build something <span>data-driven</span> together.</p>
+    <div class="contact-links">
+      <a class="contact-link" href="mailto:charlestonambrose@gmail.com">
+        <div class="contact-link-icon">✉</div>
+        charlestonambrose@gmail.com
+      </a>
+      <a class="contact-link" href="https://linkedin.com/in/charleston-ambrose-0b78ba129" target="_blank">
+        <div class="contact-link-icon">in</div>
+        linkedin.com/in/charleston-ambrose
+      </a>
+      <a class="contact-link" href="tel:+919916350650">
+        <div class="contact-link-icon">☎</div>
+        +91 99163 50650
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2025 Charleston Ambrose · Bangalore, India · Built with purpose &amp; precision
+</footer>
+
+<script>
+  /* ── COUNTER ANIMATION ─────────────────────────────────── */
+  function animateCounter(el) {
+    const target = parseInt(el.dataset.target, 10);
+    const duration = 1800;
+    const start = performance.now();
+    const step = (now) => {
+      const t = Math.min((now - start) / duration, 1);
+      const ease = 1 - Math.pow(1 - t, 4);
+      el.textContent = Math.round(ease * target);
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  /* ── INTERSECTION OBSERVER ─────────────────────────────── */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+
+        if (entry.target.classList.contains('counter')) {
+          animateCounter(entry.target);
+        }
+
+        const fill = entry.target.querySelector ? entry.target.querySelector('.skill-bar-fill') : null;
+        if (fill) {
+          const w = fill.dataset.width;
+          setTimeout(() => { fill.style.transform = `scaleX(${w})`; }, 150);
+        }
+
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.fade-up, .counter').forEach(el => observer.observe(el));
+
+  /* trigger skill bars too */
+  document.querySelectorAll('.skill-bar-wrap').forEach(wrap => {
+    observer.observe(wrap);
+  });
+</script>
+</body>
+</html>
